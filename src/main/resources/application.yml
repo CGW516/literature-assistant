@@ -81,7 +81,7 @@ literature:
   file:
     upload-path: ./uploads/documents
     max-file-size: 10MB
-    allowed-extensions: pdf,doc,docx,md,markdown
+    allowed-extensions: pdf,doc,docx,md,markdown,txt
   
   # AI 配置
   ai:

@@ -35,7 +35,7 @@
               <div class="upload-text">
                 <p>将文件拖拽到此处，或<em>点击上传</em></p>
                 <p class="upload-tip">
-                  支持 PDF、Word、Markdown 格式，最多16个文件，单个文件不超过 50MB
+                  支持 PDF、Word、Markdown、TXT 纯文本格式，最多16个文件，单个文件不超过 50MB
                 </p>
               </div>
             </div>
@@ -260,7 +260,7 @@ const hasErrors = computed(() => {
   return errorCount.value > 0
 })
 
-const acceptedFileTypes = '.pdf,.doc,.docx,.md,.markdown'
+const acceptedFileTypes = '.pdf,.doc,.docx,.md,.markdown,.txt'
 
 // 表单验证规则
 const formRules = {
@@ -294,9 +294,9 @@ const handleFileRemove = (file, fileListParam) => {
 
 // 文件上传前检查
 const beforeUpload = (file) => {
-  const isValidType = /\.(pdf|doc|docx|md|markdown)$/i.test(file.name)
+  const isValidType = /\.(pdf|doc|docx|md|markdown|txt)$/i.test(file.name)
   if (!isValidType) {
-    ElMessage.error('只支持 PDF、Word、Markdown 格式的文件！')
+    ElMessage.error('只支持 PDF、Word、Markdown、TXT 纯文本格式的文件！')
     return false
   }
   

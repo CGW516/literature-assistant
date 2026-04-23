@@ -43,7 +43,7 @@ public class FileProcessingService {
     @Value("${literature.file.upload-path:./uploads/documents}")
     private String uploadPath;
 
-    @Value("${literature.file.allowed-extensions:pdf,doc,docx,md,markdown}")
+    @Value("${literature.file.allowed-extensions:pdf,doc,docx,md,markdown,txt}")
     private String allowedExtensions;
 
     @Value("${literature.file.max-file-size:10MB}")
@@ -104,6 +104,7 @@ public class FileProcessingService {
                 case "doc" -> extractDocContent(file);
                 case "docx" -> extractDocxContent(file);
                 case "md", "markdown" -> extractMarkdownContent(file);
+                case "txt" -> extractTxtContent(file);
                 default -> throw new BusinessException(ResultCode.FILE_TYPE_NOT_SUPPORTED);
             };
             
@@ -192,6 +193,13 @@ public class FileProcessingService {
         TextContentRenderer renderer = TextContentRenderer.builder().build();
         
         return renderer.render(document);
+    }
+
+    /**
+     * 解析 TXT 纯文本文件内容
+     */
+    private String extractTxtContent(File file) throws IOException {
+        return FileUtil.readString(file, StandardCharsets.UTF_8);
     }
 
     /**
